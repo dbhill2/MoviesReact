@@ -1,0 +1,745 @@
+/* Inspiration taken from Sterogum's music review website */
+/* Fonts: Stereogum's Fjalla One + Roboto Condensed, plus Limelight */
+@import url("https://fonts.googleapis.com/css2?family=Fjalla+One&family=Limelight&family=Roboto+Condensed:wght@400;700&display=swap");
+
+/*Palette: MoviesAdmin colours on a Stereogum-style dark page*/
+:root {
+  --crimson: #9b111e;
+  --crimson-dark: #7a0d17;
+  --crimson-bright: #c8102e; /* brighter crimson so lines show up on the dark page */
+  --silver: #c0c0c0;
+  --gold: #d4af37;
+  --ink: #111;
+  --bg: #151214;        /* page background (warm charcoal) */
+  --bg-raised: #1f1a1d; /* inputs, cards */
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #f5f3f4;
+  --text-soft: #d9d3d6;
+  --muted: #a39ca0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Roboto Condensed", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/*Masthead*/
+.ss-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: var(--bg);
+}
+
+.ss-masthead-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* menu | wordmark | actions */
+  align-items: center;
+  padding: 1.1rem 1.5rem;
+  border-bottom: 3px solid var(--crimson-bright);
+  transition: padding 0.2s ease;
+}
+
+.ss-masthead.is-compact .ss-masthead-inner {
+  padding: 0.5rem 1.5rem;
+}
+
+.ss-menu-btn {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--gold);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ss-menu-btn:hover {
+  color: #fff;
+}
+
+.ss-burger {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ss-burger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+}
+
+.ss-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: "Limelight", cursive;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: #fff;
+  letter-spacing: 1px;
+  transition: font-size 0.2s ease, color 0.15s ease;
+}
+
+.ss-wordmark:hover {
+  color: var(--gold);
+}
+
+.ss-wordmark-logo {
+  width: 58px;
+  height: 58px;
+  transition: width 0.2s ease, height 0.2s ease;
+}
+
+.is-compact .ss-wordmark {
+  font-size: 1.6rem;
+}
+
+.is-compact .ss-wordmark-logo {
+  width: 36px;
+  height: 36px;
+}
+
+.ss-masthead-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Pill button (Stereogum's Subscribe / Log In style) */
+.ss-pill {
+  display: inline-block;
+  background: var(--crimson);
+  color: #fff;
+  border: 2px solid var(--crimson);
+  border-radius: 999px;
+  padding: 0.45rem 1.3rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ss-pill:hover {
+  background: var(--crimson-dark);
+  border-color: var(--gold);
+  color: #fff;
+}
+
+.ss-search-pill {
+  width: 200px;
+  background: var(--bg-raised);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease, width 0.2s ease;
+}
+
+.ss-search-pill::placeholder {
+  color: var(--muted);
+}
+
+.ss-search-pill:focus {
+  border-color: var(--gold);
+}
+
+.ss-masthead-actions .ss-search-pill:focus {
+  width: 250px;
+}
+
+/* Category bar under the masthead */
+.ss-subnav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.6rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--crimson-bright);
+  background: var(--bg);
+}
+
+.is-compact .ss-subnav {
+  display: none;
+}
+
+.ss-subnav-link {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 0.15rem 0;
+  color: var(--gold);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.ss-subnav-link:hover {
+  color: #fff;
+}
+
+.ss-subnav-link.active {
+  color: #fff;
+  border-bottom-color: var(--gold);
+}
+
+/* Slide-out menu (react-bootstrap Offcanvas) */
+.ss-offcanvas {
+  --bs-offcanvas-bg: var(--bg);
+  --bs-offcanvas-color: var(--text);
+  border-right: 3px solid var(--crimson-bright) !important;
+}
+
+.ss-offcanvas-title {
+  font-family: "Limelight", cursive;
+  font-size: 1.7rem;
+}
+
+.ss-offcanvas-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ss-offcanvas-list a {
+  display: block;
+  width: 100%;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0.6rem 0;
+  text-align: left;
+  color: #fff;
+  font-family: "Fjalla One", sans-serif;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+.ss-offcanvas-list a:hover,
+.ss-offcanvas-list a.active {
+  color: var(--gold);
+}
+
+/* Shared text styles */
+.ss-main {
+  min-height: 60vh;
+}
+
+.ss-section-title {
+  font-family: "Fjalla One", sans-serif;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #fff;
+  margin-bottom: 1.25rem;
+}
+
+/* Short gold bar under each section title (a nod to the MoviesAdmin headings) */
+.ss-section-title::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 3px;
+  margin-top: 0.4rem;
+  background: var(--gold);
+}
+
+.ss-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--gold);
+}
+
+.ss-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.ss-muted {
+  color: var(--muted);
+}
+
+.ss-star {
+  color: var(--gold);
+}
+
+.ss-spinner {
+  color: var(--crimson-bright);
+}
+
+/* "Now Playing" flag on posters */
+.ss-flag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 0.25rem 0.55rem;
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.ss-flag-inline {
+  position: static;
+  margin-left: 0.6rem;
+  vertical-align: middle;
+}
+
+/* Headlines turn gold on hover */
+.ss-list-item:hover .ss-list-title,
+.ss-tile:hover .ss-tile-title,
+.ss-featured:hover .ss-featured-title {
+  color: var(--gold);
+}
+
+/* Lead section: Now Playing | Featured | Top Rated */
+.ss-lead {
+  margin-bottom: 3.5rem;
+}
+
+.ss-list-item {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ss-list-thumb {
+  width: 64px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  flex-shrink: 0;
+  border-radius: 2px;
+  background: var(--bg-raised);
+}
+
+.ss-list-title {
+  margin: 0.2rem 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+  transition: color 0.15s ease;
+}
+
+.ss-more-link {
+  display: inline-block;
+  margin-top: 1rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--gold);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ss-more-link:hover {
+  color: #fff;
+}
+
+/* Featured: poster on a blurred copy of itself */
+.ss-featured {
+  display: block;
+}
+
+.ss-featured-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #000;
+}
+
+.ss-featured-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(24px) brightness(0.5) saturate(1.2);
+  transform: scale(1.2);
+}
+
+.ss-featured-poster {
+  position: relative;
+  height: 88%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s ease;
+}
+
+.ss-featured:hover .ss-featured-poster {
+  transform: scale(1.03);
+}
+
+.ss-featured-title {
+  margin: 0.35rem 0 0.6rem;
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fff;
+  transition: color 0.15s ease;
+}
+
+.ss-featured-synopsis {
+  margin-bottom: 0.5rem;
+  color: var(--text-soft);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Black call-out band (Stereogum's newsletter box) */
+.ss-band {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem 2rem;
+  margin-bottom: 3.5rem;
+  padding: 2.25rem 2rem;
+  background: #000;
+  border: 1px solid var(--line);
+}
+
+.ss-band-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 1.7rem;
+}
+
+.ss-band-title {
+  margin: 0;
+  font-family: "Fjalla One", sans-serif;
+  font-size: 1.35rem;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.ss-band-text {
+  margin: 0.25rem 0 0;
+  color: var(--text-soft);
+}
+
+/* Poster grid */
+.ss-tile {
+  display: block;
+}
+
+.ss-tile-media {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: var(--bg-raised);
+}
+
+.ss-tile-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.ss-tile:hover .ss-tile-media img {
+  transform: scale(1.05);
+}
+
+.ss-tile-title {
+  margin: 0.25rem 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+  transition: color 0.15s ease;
+}
+
+/* Genre filter buttons above the grid */
+.ss-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.ss-chip {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3rem 0.95rem;
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.ss-chip:hover {
+  border-color: var(--gold);
+  color: #fff;
+}
+
+.ss-chip.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+/* Movie detail page */
+.ss-detail-hero {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  border-bottom: 1px solid var(--line);
+}
+
+.ss-detail-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(30px) brightness(0.35) saturate(1.2);
+  transform: scale(1.2);
+}
+
+.ss-back-link {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: var(--gold);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ss-back-link:hover {
+  color: #fff;
+}
+
+.ss-detail-poster {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+}
+
+.ss-id-tag {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ss-detail-title {
+  margin: 0.5rem 0 1.25rem;
+  font-family: "Fjalla One", sans-serif;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.ss-detail-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.25rem;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+}
+
+.ss-detail-synopsis {
+  max-width: 65ch;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--text-soft);
+  white-space: pre-line;
+}
+
+.ss-review-card {
+  height: 100%;
+  padding: 1.25rem 1.5rem;
+  background: var(--bg-raised);
+  border-left: 3px solid var(--gold);
+}
+
+.ss-review-card p {
+  margin: 0 0 0.6rem;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+/* Footer */
+.ss-footer {
+  padding: 3rem 0 2rem;
+  background: #000;
+  border-top: 3px solid var(--crimson-bright);
+  text-align: center;
+}
+
+.ss-footer-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: "Limelight", cursive;
+  font-size: 2rem;
+  color: #fff;
+}
+
+.ss-footer-wordmark:hover {
+  color: var(--gold);
+}
+
+.ss-footer-tagline {
+  margin: 0.5rem 0 1.5rem;
+  color: var(--muted);
+}
+
+.ss-footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.ss-footer-legal {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* Back to top button */
+.back-to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1040;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: var(--crimson);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: background 0.2s ease, transform 0.2s ease;
+  animation: back-to-top-in 0.25s ease;
+}
+
+.back-to-top:hover {
+  background: var(--crimson-dark);
+  transform: translateY(-3px);
+}
+
+@keyframes back-to-top-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Phones and small tablets */
+@media (max-width: 767.98px) {
+  .ss-masthead-inner,
+  .ss-masthead.is-compact .ss-masthead-inner {
+    grid-template-columns: auto 1fr auto;
+    padding: 0.7rem 1rem;
+  }
+
+  .ss-menu-label,
+  .ss-masthead-actions .ss-search-pill {
+    display: none; /* search lives in the slide-out menu on phones */
+  }
+
+  .ss-wordmark,
+  .is-compact .ss-wordmark {
+    justify-self: center;
+    font-size: 1.45rem;
+  }
+
+  .ss-wordmark-logo,
+  .is-compact .ss-wordmark-logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ss-pill {
+    padding: 0.35rem 0.9rem;
+    font-size: 0.8rem;
+  }
+
+  .ss-subnav {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto; /* swipe through the links */
+  }
+
+  .ss-featured-title {
+    font-size: 1.6rem;
+  }
+
+  .ss-band {
+    text-align: center;
+  }
+}
