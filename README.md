@@ -1,3 +1,9 @@
+#Under Construction
+
+#API_URL
+
+I currently have my api_url as the local host address in movie.ts. The plan is to have the api_url set to an azure deployment.
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
