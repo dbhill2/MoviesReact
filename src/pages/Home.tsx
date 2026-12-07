@@ -50,7 +50,7 @@ export default function Home() {
   // Front page sections only show when nothing is filtered
   const isFrontPage = !search && !show && !genre;
   const nowPlaying = movies.filter((m) => m.nowPlaying);
-  const featured = nowPlaying[0] ?? movies[0];
+  const featured = nowPlaying[0] ?? movies[0]; // Create Function to rotate feautured every n seconds
   const nowPlayingList = nowPlaying.filter((m) => m.id !== featured?.id).slice(0, 5);
   const topRated = movies.filter(isRated).sort((a, b) => rating(b) - rating(a)).slice(0, 5);
 

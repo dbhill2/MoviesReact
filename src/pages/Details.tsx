@@ -58,7 +58,7 @@ export default function MovieDetail() {
     );
   }
 
-  // The API also returns unpublished reviews, so only show published ones
+  // Only show published reviews
   const reviews = movie.criticReview.filter((r) => r.isPublished);
   const avg = averageRating(reviews);
 

@@ -1,6 +1,6 @@
 // Shared settings, types and helpers for the SilverScreen site
 
-export const API_URL = "https://localhost:7010";
+export const API_URL = "https://localhost:7010";// Update when azure site is up and running
 export const ADMIN_URL =
   "https://nscc-w0440420-movies-agehg4d6eqbkeneq.mexicocentral-01.azurewebsites.net";
 
